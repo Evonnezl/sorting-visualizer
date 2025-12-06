@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>排序可视化</title>
+  <style>
+    #visualization {
+      width: 100%;
+      height: 400px;
+      background: #222;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+      gap: 4px;
+    }
+    .bar {
+      transition: all 0.3s ease;
+      border-radius: 4px 4px 0 0;
+    }
+    .comparing { background: yellow !important; }
+    .swapping { background: red !important; }
+    .sorted { background: lightgreen !important; }
+
+    .controls { margin: 10px 0; }
+    button { margin-right: 8px; padding: 6px 10px; }
+    .algorithm-btn.active { background: #4CAF50; color: white; }
+    .theme-btn.active { background: #333; color: white; }
+    
+    #code-container {
+      background: #111;
+      color: white;
+      padding: 10px;
+      margin-top: 10px;
+      height: 300px;
+      overflow-y: auto;
+      font-family: monospace;
+    }
+    .code-line.active {
+      background: #444;
+    }
+    .code-line-number {
+      color: #888;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>排序可视化</h2>
+
+<!-- 算法选择 -->
+<div class="controls">
+  <button class="algorithm-btn active" data-algorithm="bubble">冒泡排序</button>
+  <button class="algorithm-btn" data-algorithm="insertion">插入排序</button>
+  <button class="algorithm-btn" data-algorithm="selection">选择排序</button>
+</div>
+
+<!-- 控制按钮 -->
+<div class="controls">
+  <button class="start-btn">开始</button>
+  <button class="pause-btn">暂停</button>
+  <button class="reset-btn">重置</button>
+</div>
+
+<!-- 数据量 -->
+数据量：
+<input id="size-slider" type="range" min="1" max="6" value="2">
+<span id="size-value">10</span>
+
+<!-- 速度 -->
+<br>速度：
+<input id="speed-slider" type="range" min="1" max="5" value="2">
+<span id="speed-value">慢</span>
+
+<!-- 主题 -->
+<div class="controls">
+  <button class="theme-btn active" data-theme="blue">蓝色</button>
+  <button class="theme-btn" data-theme="green">绿色</button>
+  <button class="theme-btn" data-theme="purple">紫色</button>
+  <button class="theme-btn" data-theme="teal">青色</button>
+</div>
+
+<!-- 柱状图展示区域 -->
+<div id="visualization"></div>
+
+<!-- 算法描述 -->
+<div id="algorithm-description" style="color:white;"></div>
+
+<!-- 统计信息 -->
+<p style="color:white;">
+  比较次数：<span id="comparisons">0</span>，
+  交换次数：<span id="swaps">0</span>，
+  时间：<span id="time">0 ms</span>
+</p>
+
+<!-- 代码展示 -->
+<div id="code-container"></div>
+
+<!-- 引入你的排序脚本 -->
+<script src="sort.js"></script>
+
+</body>
+</html>
